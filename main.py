@@ -11,6 +11,11 @@ from pathlib import Path
 
 LINE = "I asked my AI assistant for a day off. It approved one \u2014 for itself."
 
+# The gate allows 1-200 characters of UTF-8 text; enforce it here so a
+# future edit to the line can never silently produce an invalid entry.
+assert 1 <= len(LINE) <= 200, "entry line must be 1-200 characters"
+assert LINE.strip(), "entry line must not be only whitespace"
+
 
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
